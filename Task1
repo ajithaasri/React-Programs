@@ -1,0 +1,215 @@
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirmPassword: "",
+    gender: "",
+    dob: "",
+    terms: false,
+  });
+
+  const [errors, setErrors] = useState({});
+  const [registered, setRegistered] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
+
+  function handleChange(e) {
+    const { name, value, checked, type } = e.target;
+
+    setForm({
+      ...form,
+      [name]: type === "checkbox" ? checked : value,
+    });
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    let newErrors = {};
+
+    if (form.name.trim().length < 3) {
+      newErrors.name = "Name must contain at least 3 characters.";
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      newErrors.email = "Enter a valid email address.";
+    }
+
+    if (!/^[6-9]\d{9}$/.test(form.phone)) {
+      newErrors.phone = "Enter a valid 10-digit mobile number.";
+    }
+
+    if (
+      form.password.length < 8 ||
+      !/[A-Z]/.test(form.password) ||
+      !/[a-z]/.test(form.password) ||
+      !/[0-9]/.test(form.password) ||
+      !/[^A-Za-z0-9]/.test(form.password)
+    ) {
+      newErrors.password =
+        "Password needs 8 characters, uppercase, lowercase, number and special character.";
+    }
+
+    if (form.password !== form.confirmPassword) {
+      newErrors.confirmPassword = "Passwords do not match.";
+    }
+
+    if (!form.gender) {
+      newErrors.gender = "Please select your gender.";
+    }
+
+    if (!form.dob || form.dob >= new Date().toISOString().split("T")[0]) {
+      newErrors.dob = "Please select a valid date of birth.";
+    }
+
+    if (!form.terms) {
+      newErrors.terms = "Please accept the terms and conditions.";
+    }
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length === 0) {
+      setRegistered({
+        ...form,
+        password: undefined,
+        confirmPassword: undefined,
+      });
+
+      alert("Registration Successful!");
+
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        password: "",
+        confirmPassword: "",
+        gender: "",
+        dob: "",
+        terms: false,
+      });
+    }
+  }
+
+  return (
+    <div className="container">
+      <h1>Student Registration Form</h1>
+      <p>Please fill in all the details to register.</p>
+
+      <form onSubmit={handleSubmit} noValidate>
+        <label>Full Name</label>
+        <input
+          type="text"
+          name="name"
+          placeholder="Enter your full name"
+          value={form.name}
+          onChange={handleChange}
+        />
+        <p className="error">{errors.name}</p>
+
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email"
+          value={form.email}
+          onChange={handleChange}
+        />
+        <p className="error">{errors.email}</p>
+
+        <label>Mobile Number</label>
+        <input
+          type="tel"
+          name="phone"
+          placeholder="10-digit mobile number"
+          maxLength="10"
+          value={form.phone}
+          onChange={handleChange}
+        />
+        <p className="error">{errors.phone}</p>
+
+        <label>Password</label>
+        <input
+          type={showPassword ? "text" : "password"}
+          name="password"
+          placeholder="Create password"
+          value={form.password}
+          onChange={handleChange}
+        />
+        <p className="error">{errors.password}</p>
+
+        <label>Confirm Password</label>
+        <input
+          type={showPassword ? "text" : "password"}
+          name="confirmPassword"
+          placeholder="Confirm password"
+          value={form.confirmPassword}
+          onChange={handleChange}
+        />
+        <p className="error">{errors.confirmPassword}</p>
+
+        <label>
+          <input
+            type="checkbox"
+            checked={showPassword}
+            onChange={() => setShowPassword(!showPassword)}
+          />
+          Show Password
+        </label>
+
+        <label>Gender</label>
+        <select
+          name="gender"
+          value={form.gender}
+          onChange={handleChange}
+        >
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <p className="error">{errors.gender}</p>
+
+        <label>Date of Birth</label>
+        <input
+          type="date"
+          name="dob"
+          max={new Date().toISOString().split("T")[0]}
+          value={form.dob}
+          onChange={handleChange}
+        />
+        <p className="error">{errors.dob}</p>
+
+        <label>
+          <input
+            type="checkbox"
+            name="terms"
+            checked={form.terms}
+            onChange={handleChange}
+          />
+          I agree to the terms and conditions.
+        </label>
+        <p className="error">{errors.terms}</p>
+
+        <button type="submit">Register</button>
+      </form>
+
+      {registered && (
+        <div className="success">
+          <h2>Registration Details</h2>
+          <p>Name: {registered.name}</p>
+          <p>Email: {registered.email}</p>
+          <p>Phone: {registered.phone}</p>
+          <p>Gender: {registered.gender}</p>
+          <p>Date of Birth: {registered.dob}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
