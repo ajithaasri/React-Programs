@@ -1,0 +1,191 @@
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [message, setMessage] = useState("");
+
+  // LOGIN VALIDATION
+  function handleLogin(e) {
+    e.preventDefault();
+
+    let newErrors = {};
+
+    // Email validation
+    if (email.trim() === "") {
+      newErrors.email = "Email address is required.";
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+
+    // Password validation
+    if (password.trim() === "") {
+      newErrors.password = "Password is required.";
+    } else if (password.length < 8) {
+      newErrors.password =
+        "Password must contain at least 8 characters.";
+    }
+
+    setErrors(newErrors);
+    setMessage("");
+
+    if (Object.keys(newErrors).length === 0) {
+
+      // DEMO LOGIN CREDENTIALS
+      if (
+        email.trim().toLowerCase() === "student@example.com" &&
+        password === "Student@123"
+      ) {
+        setLoggedIn(true);
+        setMessage("Login Successful!");
+        setErrors({});
+      } else {
+        setMessage("Invalid email or password.");
+      }
+    }
+  }
+
+  // LOGOUT FUNCTION
+  function handleLogout() {
+    setLoggedIn(false);
+    setEmail("");
+    setPassword("");
+    setMessage("");
+    setErrors({});
+  }
+
+  return (
+    <div className="login-page">
+
+      {!loggedIn ? (
+        <div className="login-container">
+
+          <div className="login-header">
+            <div className="login-icon">👤</div>
+            <h1>Welcome Back!</h1>
+            <p>Login to access your student account</p>
+          </div>
+
+          <form onSubmit={handleLogin} noValidate>
+
+            {/* EMAIL FIELD */}
+            <div className="form-group">
+              <label>Email Address</label>
+
+              <input
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setErrors({ ...errors, email: "" });
+                  setMessage("");
+                }}
+              />
+
+              {errors.email && (
+                <p className="error">{errors.email}</p>
+              )}
+            </div>
+
+            {/* PASSWORD FIELD */}
+            <div className="form-group">
+              <label>Password</label>
+
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setErrors({ ...errors, password: "" });
+                  setMessage("");
+                }}
+              />
+
+              {errors.password && (
+                <p className="error">{errors.password}</p>
+              )}
+            </div>
+
+            {/* SHOW PASSWORD */}
+            <div className="show-password">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={showPassword}
+                  onChange={() =>
+                    setShowPassword(!showPassword)
+                  }
+                />
+                Show Password
+              </label>
+            </div>
+
+            {/* LOGIN MESSAGE */}
+            {message && (
+              <p className="error login-message">
+                {message}
+              </p>
+            )}
+
+            {/* LOGIN BUTTON */}
+            <button type="submit" className="login-button">
+              Login
+            </button>
+
+          </form>
+
+          {/* DEMO CREDENTIALS */}
+          <div className="demo-box">
+            <h3>Demo Login Credentials</h3>
+            <p>Email: student@example.com</p>
+            <p>Password: Student@123</p>
+          </div>
+
+          <p className="footer-text">
+            Student Login Portal
+          </p>
+
+        </div>
+      ) : (
+
+        /* SUCCESSFUL LOGIN PAGE */
+        <div className="welcome-container">
+
+          <div className="success-icon">✓</div>
+
+          <h1>Login Successful!</h1>
+
+          <h2>Welcome, Student!</h2>
+
+          <p>You have successfully logged into your account.</p>
+
+          <div className="user-details">
+            <p><b>Logged in Email:</b></p>
+            <p>{email}</p>
+            <p><b>Account Status:</b> Active</p>
+          </div>
+
+          <button
+            className="logout-button"
+            onClick={handleLogout}
+          >
+            Logout
+          </button>
+
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+export default App;
