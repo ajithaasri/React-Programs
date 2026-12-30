@@ -1,0 +1,151 @@
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [votes, setVotes] = useState([0, 0, 0, 0]);
+  const [selected, setSelected] = useState("");
+  const [voted, setVoted] = useState(false);
+
+  const options = [
+    "JavaScript",
+    "Python",
+    "Java",
+    "C++"
+  ];
+
+  const totalVotes = votes.reduce((a, b) => a + b, 0);
+
+  function submitVote() {
+    if (!selected) {
+      alert("Please select an option!");
+      return;
+    }
+
+    const index = options.indexOf(selected);
+
+    const updatedVotes = [...votes];
+    updatedVotes[index]++;
+
+    setVotes(updatedVotes);
+    setVoted(true);
+  }
+
+  // ALLOW VOTING AGAIN
+  function voteAgain() {
+    setSelected("");
+    setVoted(false);
+  }
+
+  // RESET ALL VOTES
+  function resetPoll() {
+    setVotes([0, 0, 0, 0]);
+    setSelected("");
+    setVoted(false);
+  }
+
+  return (
+    <div className="poll-page">
+      <div className="poll-container">
+
+        <h1>📊 Classroom Live Poll</h1>
+
+        <p className="subtitle">
+          Which programming language do you prefer?
+        </p>
+
+        <div className="poll-info">
+          <span>Total Votes: {totalVotes}</span>
+          <span>
+            {voted ? "Vote Submitted ✓" : "Cast Your Vote"}
+          </span>
+        </div>
+
+        <div className="options">
+
+          {options.map((option, index) => {
+
+            const percentage = totalVotes === 0
+              ? 0
+              : Math.round(
+                  (votes[index] / totalVotes) * 100
+                );
+
+            return (
+              <div key={option} className="poll-option">
+
+                <label>
+                  <input
+                    type="radio"
+                    name="poll"
+                    value={option}
+                    checked={selected === option}
+                    disabled={voted}
+                    onChange={(e) =>
+                      setSelected(e.target.value)
+                    }
+                  />
+
+                  {option}
+                </label>
+
+                {voted && (
+                  <>
+                    <div className="poll-bar">
+                      <div
+                        className="poll-fill"
+                        style={{
+                          width: `${percentage}%`
+                        }}
+                      ></div>
+                    </div>
+
+                    <p>
+                      {votes[index]} votes ({percentage}%)
+                    </p>
+                  </>
+                )}
+
+              </div>
+            );
+          })}
+
+        </div>
+
+        {!voted ? (
+
+          <button onClick={submitVote}>
+            Submit Vote
+          </button>
+
+        ) : (
+
+          <>
+            <div className="result">
+              <h3>Thank you for voting!</h3>
+              <p>Total votes: {totalVotes}</p>
+            </div>
+
+            <button
+              className="vote-again"
+              onClick={voteAgain}
+            >
+              Vote Again
+            </button>
+          </>
+
+        )}
+
+        <button
+          className="reset"
+          onClick={resetPoll}
+        >
+          Reset Poll
+        </button>
+
+      </div>
+    </div>
+  );
+}
+
+export default App;
