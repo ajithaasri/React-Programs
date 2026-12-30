@@ -1,0 +1,101 @@
+
+import React from "react";
+import "./App.css";
+
+function App() {
+
+  function bookFlight() {
+
+    const name = prompt("Enter your name:");
+
+    if (!name || !name.trim()) {
+      alert("Booking cancelled. Name is required!");
+      return;
+    }
+
+    const from = prompt("Enter departure city:");
+
+    if (!from || !from.trim()) {
+      alert("Departure city is required!");
+      return;
+    }
+
+    const to = prompt("Enter destination city:");
+
+    if (!to || !to.trim()) {
+      alert("Destination city is required!");
+      return;
+    }
+
+    if (from.trim().toLowerCase() === to.trim().toLowerCase()) {
+      alert("Departure and destination cannot be the same!");
+      return;
+    }
+
+    const date = prompt("Enter travel date (DD-MM-YYYY):");
+
+    if (!date || !date.trim()) {
+      alert("Travel date is required!");
+      return;
+    }
+
+    const passengers = prompt("Enter number of passengers:");
+
+    if (
+      !passengers ||
+      !/^[1-9]\d*$/.test(passengers.trim()) ||
+      Number(passengers) > 10
+    ) {
+      alert("Please enter a valid passenger count (1-10)!");
+      return;
+    }
+
+    const confirmation = confirm(
+      `Confirm Flight Booking?\n\nName: ${name}\nFrom: ${from}\nTo: ${to}\nDate: ${date}\nPassengers: ${passengers}`
+    );
+
+    if (confirmation) {
+      alert(
+        `🎉 Flight Booking Successful!\n\nThank you, ${name}!\nYour booking request has been confirmed.`
+      );
+    } else {
+      alert("Flight booking cancelled!");
+    }
+  }
+
+  return (
+    <div className="flight-page">
+
+      <div className="flight-container">
+
+        <div className="flight-icon">✈️</div>
+
+        <h1>Flight Ticket Booking</h1>
+
+        <p>
+          Book your flight easily using JavaScript dialog boxes.
+        </p>
+
+        <div className="flight-details">
+
+          <h3>Booking Features</h3>
+
+          <div>✓ Enter Passenger Details</div>
+          <div>✓ Select Departure City</div>
+          <div>✓ Select Destination City</div>
+          <div>✓ Enter Travel Date</div>
+          <div>✓ Confirm Your Booking</div>
+
+        </div>
+
+        <button onClick={bookFlight}>
+          Book Flight Now
+        </button>
+
+      </div>
+
+    </div>
+  );
+}
+
+export default App;
