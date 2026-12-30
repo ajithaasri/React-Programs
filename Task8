@@ -1,0 +1,126 @@
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+
+  function addTask(e) {
+    e.preventDefault();
+
+    if (!task.trim()) {
+      alert("Please enter a task!");
+      return;
+    }
+
+    const newTask = {
+      id: Date.now(),
+      title: task.trim(),
+      completed: false
+    };
+
+    setTasks([...tasks, newTask]);
+    setTask("");
+  }
+
+  function toggleTask(id) {
+    setTasks(
+      tasks.map(item =>
+        item.id === id
+          ? { ...item, completed: !item.completed }
+          : item
+      )
+    );
+  }
+
+  function deleteTask(id) {
+    setTasks(
+      tasks.filter(item => item.id !== id)
+    );
+  }
+
+  const completed = tasks.filter(
+    item => item.completed
+  ).length;
+
+  return (
+    <div className="task-page">
+
+      <div className="task-container">
+
+        <h1>📝 My Task Dashboard</h1>
+        <p>Organize your daily activities</p>
+
+        <div className="task-stats">
+          <div>
+            <h2>{tasks.length}</h2>
+            <p>Total Tasks</p>
+          </div>
+
+          <div>
+            <h2>{completed}</h2>
+            <p>Completed</p>
+          </div>
+
+          <div>
+            <h2>{tasks.length - completed}</h2>
+            <p>Pending</p>
+          </div>
+        </div>
+
+        <form onSubmit={addTask}>
+
+          <input
+            type="text"
+            placeholder="Enter a new task..."
+            value={task}
+            onChange={e => setTask(e.target.value)}
+          />
+
+          <button type="submit">
+            + Add Task
+          </button>
+
+        </form>
+
+        <h2 className="task-heading">My Tasks</h2>
+
+        {tasks.length === 0 ? (
+          <p className="empty">
+            No tasks available. Add your first task!
+          </p>
+        ) : (
+          tasks.map(item => (
+            <div className="task-card" key={item.id}>
+
+              <label className={
+                item.completed ? "completed" : ""
+              }>
+                <input
+                  type="checkbox"
+                  checked={item.completed}
+                  onChange={() => toggleTask(item.id)}
+                />
+
+                {item.title}
+              </label>
+
+              <button
+                className="delete-btn"
+                onClick={() => deleteTask(item.id)}
+              >
+                Delete
+              </button>
+
+            </div>
+          ))
+        )}
+
+      </div>
+
+    </div>
+  );
+}
+
+export default App;
