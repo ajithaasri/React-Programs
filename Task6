@@ -1,0 +1,132 @@
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [studentName, setStudentName] = useState("");
+  const [course, setCourse] = useState("");
+  const [enrolled, setEnrolled] = useState([]);
+
+  const courses = [
+    "Web Development",
+    "Python Programming",
+    "Java Programming",
+    "Data Science",
+    "Artificial Intelligence",
+    "Cloud Computing"
+  ];
+
+  function enrollCourse(e) {
+    e.preventDefault();
+
+    if (!studentName || !course) {
+      alert("Please enter your name and select a course!");
+      return;
+    }
+
+    const exists = enrolled.some(
+      item =>
+        item.name.toLowerCase() === studentName.trim().toLowerCase() &&
+        item.course === course
+    );
+
+    if (exists) {
+      alert("You are already enrolled in this course!");
+      return;
+    }
+
+    setEnrolled([
+      ...enrolled,
+      {
+        id: Date.now(),
+        name: studentName.trim(),
+        course
+      }
+    ]);
+
+    setCourse("");
+  }
+
+  function removeCourse(id) {
+    setEnrolled(
+      enrolled.filter(item => item.id !== id)
+    );
+  }
+
+  return (
+    <div className="enrollment-page">
+
+      <div className="enrollment-container">
+
+        <h1>🎓 Course Enrollment</h1>
+        <p>Register for your favourite course</p>
+
+        <form onSubmit={enrollCourse}>
+
+          <label>Student Name</label>
+          <input
+            type="text"
+            placeholder="Enter student name"
+            value={studentName}
+            onChange={e => setStudentName(e.target.value)}
+            required
+          />
+
+          <label>Select Course</label>
+          <select
+            value={course}
+            onChange={e => setCourse(e.target.value)}
+            required
+          >
+            <option value="">Choose a course</option>
+
+            {courses.map(item => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+
+          <button type="submit">
+            Enroll Now
+          </button>
+
+        </form>
+
+        <div className="course-list">
+
+          <h2>Enrolled Students</h2>
+
+          <div className="total">
+            Total Enrollments: {enrolled.length}
+          </div>
+
+          {enrolled.length === 0 ? (
+            <p>No students enrolled yet.</p>
+          ) : (
+            enrolled.map(item => (
+              <div className="course-card" key={item.id}>
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.course}</p>
+                </div>
+
+                <button
+                  className="remove"
+                  onClick={() => removeCourse(item.id)}
+                >
+                  Remove
+                </button>
+              </div>
+            ))
+          )}
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
+
+export default App;
