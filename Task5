@@ -1,0 +1,127 @@
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [rating, setRating] = useState("Excellent");
+  const [message, setMessage] = useState("");
+  const [feedbackList, setFeedbackList] = useState([]);
+
+  function submitFeedback(e) {
+    e.preventDefault();
+
+    if (!name || !email || !message) {
+      alert("Please fill all fields!");
+      return;
+    }
+
+    const feedback = {
+      id: Date.now(),
+      name,
+      email,
+      rating,
+      message
+    };
+
+    setFeedbackList([...feedbackList, feedback]);
+
+    setName("");
+    setEmail("");
+    setRating("Excellent");
+    setMessage("");
+  }
+
+  function deleteFeedback(id) {
+    setFeedbackList(
+      feedbackList.filter(item => item.id !== id)
+    );
+  }
+
+  return (
+    <div className="feedback-page">
+
+      <div className="feedback-container">
+
+        <h1>💬 Student Feedback Form</h1>
+        <p>We value your feedback!</p>
+
+        <form onSubmit={submitFeedback}>
+
+          <label>Full Name</label>
+          <input
+            type="text"
+            placeholder="Enter your name"
+            value={name}
+            onChange={e => setName(e.target.value)}
+            required
+          />
+
+          <label>Email Address</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            required
+          />
+
+          <label>Overall Rating</label>
+          <select
+            value={rating}
+            onChange={e => setRating(e.target.value)}
+          >
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Average</option>
+            <option>Poor</option>
+          </select>
+
+          <label>Your Feedback</label>
+          <textarea
+            placeholder="Write your feedback..."
+            value={message}
+            onChange={e => setMessage(e.target.value)}
+            required
+          />
+
+          <button type="submit">
+            Submit Feedback
+          </button>
+
+        </form>
+
+        <div className="feedback-list">
+          <h2>Submitted Feedback</h2>
+
+          {feedbackList.length === 0 ? (
+            <p>No feedback submitted yet.</p>
+          ) : (
+            feedbackList.map(item => (
+              <div className="feedback-card" key={item.id}>
+
+                <h3>{item.name}</h3>
+                <p>{item.email}</p>
+                <p>Rating: ⭐ {item.rating}</p>
+                <p>{item.message}</p>
+
+                <button
+                  className="delete"
+                  onClick={() => deleteFeedback(item.id)}
+                >
+                  Delete
+                </button>
+
+              </div>
+            ))
+          )}
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
+
+export default App;
