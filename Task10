@@ -1,0 +1,104 @@
+
+import React from "react";
+import "./App.css";
+
+function App() {
+
+  function reserveRoom() {
+
+    const name = prompt("Enter Guest Name:");
+
+    if (!name || !name.trim()) {
+      alert("Reservation cancelled. Guest name is required!");
+      return;
+    }
+
+    const room = prompt(
+      "Select Room Type:\n1. Single Room\n2. Double Room\n3. Deluxe Room"
+    );
+
+    const roomTypes = {
+      "1": "Single Room",
+      "2": "Double Room",
+      "3": "Deluxe Room"
+    };
+
+    if (!roomTypes[room]) {
+      alert("Please select a valid room type!");
+      return;
+    }
+
+    const checkIn = prompt("Enter Check-in Date (DD-MM-YYYY):");
+
+    if (!checkIn || !checkIn.trim()) {
+      alert("Check-in date is required!");
+      return;
+    }
+
+    const checkOut = prompt("Enter Check-out Date (DD-MM-YYYY):");
+
+    if (!checkOut || !checkOut.trim()) {
+      alert("Check-out date is required!");
+      return;
+    }
+
+    const guests = prompt("Enter Number of Guests:");
+
+    if (
+      !guests ||
+      !/^[1-9]\d*$/.test(guests.trim()) ||
+      Number(guests) > 5
+    ) {
+      alert("Please enter a valid number of guests (1-5)!");
+      return;
+    }
+
+    const confirmBooking = confirm(
+      `Confirm Hotel Reservation?\n\nGuest Name: ${name}\nRoom Type: ${roomTypes[room]}\nCheck-in: ${checkIn}\nCheck-out: ${checkOut}\nGuests: ${guests}`
+    );
+
+    if (confirmBooking) {
+      alert(
+        `🏨 Reservation Successful!\n\nThank you ${name}!\nYour ${roomTypes[room]} reservation request is confirmed.`
+      );
+    } else {
+      alert("Hotel reservation cancelled!");
+    }
+  }
+
+  return (
+    <div className="hotel-page">
+
+      <div className="hotel-container">
+
+        <div className="hotel-icon">🏨</div>
+
+        <h1>Hotel Reservation</h1>
+
+        <p>
+          Enjoy a comfortable stay with our hotel booking system.
+        </p>
+
+        <div className="hotel-features">
+
+          <h3>Available Facilities</h3>
+
+          <div>✓ Single Room</div>
+          <div>✓ Double Room</div>
+          <div>✓ Deluxe Room</div>
+          <div>✓ Easy Reservation</div>
+          <div>✓ Instant Confirmation Message</div>
+
+        </div>
+
+        <button onClick={reserveRoom}>
+          Reserve Your Room
+        </button>
+
+      </div>
+
+    </div>
+  );
+}
+
+export default App;
